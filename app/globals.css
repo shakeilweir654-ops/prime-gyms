@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+:root {
+  --color-black: #0a0a0b;
+  --color-charcoal: #141518;
+  --color-charcoal-2: #1c1e22;
+  --color-navy: #0f1b2d;
+  --color-silver: #c9ccd1;
+  --color-silver-light: #f2f3f5;
+  --color-white: #f5f6f7;
+  --color-grey: #8a8f98;
+}
+
+@theme inline {
+  --color-prime-black: var(--color-black);
+  --color-prime-charcoal: var(--color-charcoal);
+  --color-prime-charcoal-2: var(--color-charcoal-2);
+  --color-prime-navy: var(--color-navy);
+  --color-prime-silver: var(--color-silver);
+  --color-prime-silver-light: var(--color-silver-light);
+  --color-prime-white: var(--color-white);
+  --color-prime-grey: var(--color-grey);
+
+  --font-heading: var(--font-rajdhani);
+  --font-body: var(--font-inter);
+
+  --animate-shimmer: shimmer 2.8s linear infinite;
+  --animate-fade-in: fade-in 0.6s ease forwards;
+  --animate-fade-in-up: fade-in-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-black);
+}
+
+body {
+  background: var(--color-black);
+  color: var(--color-white);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--color-silver);
+  color: var(--color-black);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Metallic silver text treatment used across headings and wordmarks */
+.text-metal {
+  background: linear-gradient(
+    115deg,
+    #8a8f98 0%,
+    #f2f3f5 28%,
+    #ffffff 42%,
+    #c9ccd1 58%,
+    #8a8f98 78%,
+    #c9ccd1 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-metal-static {
+  background: linear-gradient(
+    180deg,
+    #f2f3f5 0%,
+    #c9ccd1 55%,
+    #9a9fa8 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.shimmer-sweep {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.12) 48%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(255, 255, 255, 0.12) 52%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3.2s linear infinite;
+  pointer-events: none;
+}
+
+.bg-grain {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(255, 255, 255, 0.045) 1px,
+    transparent 0
+  );
+  background-size: 22px 22px;
+}
+
+.divider-line {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(201, 204, 209, 0.5) 50%,
+    transparent 100%
+  );
+}
+
+.edge-fade-b::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 40%;
+  background: linear-gradient(180deg, transparent, var(--color-black));
+  pointer-events: none;
+}
