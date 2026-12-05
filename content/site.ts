@@ -356,7 +356,7 @@ export const site = {
       "group training Kingston",
       "fitness coaching Jamaica",
     ],
-    siteUrl: "https://primegyms.vercel.app",
+    siteUrl: "https://prime-gyms.vercel.app",
   },
 } as const;
 
