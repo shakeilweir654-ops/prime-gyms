@@ -40,7 +40,7 @@ export type FaqItem = {
 export type GalleryTile = {
   id: string;
   label: string;
-  isConcept: boolean;
+  src: string;
 };
 
 function buildWhatsAppMessage(message: string) {
@@ -249,14 +249,38 @@ export const site = {
     eyebrow: "Inside Prime",
     title: "The Prime Standard.",
     note:
-      "Imagery here represents the Prime Fitness training experience and will be updated with genuine Prime Fitness photography as it becomes available.",
+      "Campaign photography representing the Prime Fitness training philosophy — not the Kingston facility itself. This gallery will be updated with genuine Prime Fitness photography as it becomes available.",
     tiles: [
-      { id: "strength", label: "Strength Training", isConcept: true },
-      { id: "personal", label: "Personal Training", isConcept: true },
-      { id: "group", label: "Group Training", isConcept: true },
-      { id: "coaching", label: "Coaching", isConcept: true },
-      { id: "technique", label: "Exercise Technique", isConcept: true },
-      { id: "performance", label: "Athletic Performance", isConcept: true },
+      {
+        id: "strength",
+        label: "Strength Training",
+        src: "/images/gallery-strength-training.webp",
+      },
+      {
+        id: "personal",
+        label: "Personal Training",
+        src: "/images/gallery-personal-training.webp",
+      },
+      {
+        id: "group",
+        label: "Group Training",
+        src: "/images/gallery-group-training.webp",
+      },
+      {
+        id: "coaching",
+        label: "Coaching",
+        src: "/images/gallery-coaching.webp",
+      },
+      {
+        id: "technique",
+        label: "Exercise Technique",
+        src: "/images/gallery-exercise-technique.webp",
+      },
+      {
+        id: "performance",
+        label: "Athletic Performance",
+        src: "/images/gallery-athletic-performance.webp",
+      },
     ] as GalleryTile[],
   },
 

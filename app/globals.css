@@ -157,6 +157,17 @@ body {
   );
 }
 
+.text-display {
+  font-size: clamp(2.75rem, 2rem + 5vw, 7.5rem);
+  line-height: 0.94;
+  letter-spacing: -0.01em;
+}
+
+.text-display-md {
+  font-size: clamp(2rem, 1.4rem + 3.2vw, 4.5rem);
+  line-height: 0.98;
+}
+
 .edge-fade-b::after {
   content: "";
   position: absolute;

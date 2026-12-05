@@ -1,41 +1,24 @@
-import { Dumbbell, Target, Users, ShieldCheck, Gauge, Flame, type LucideIcon } from "lucide-react";
-import { Reveal } from "@/components/ui/Reveal";
+import { RevealImage } from "@/components/ui/RevealImage";
 import { site } from "@/content/site";
-
-const iconMap: Record<string, LucideIcon> = {
-  strength: Dumbbell,
-  personal: Target,
-  group: Users,
-  coaching: ShieldCheck,
-  technique: Gauge,
-  performance: Flame,
-};
 
 export function GalleryGrid() {
   return (
     <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-      {site.gallery.tiles.map((tile, i) => {
-        const Icon = iconMap[tile.id] ?? Dumbbell;
-        return (
-          <Reveal
-            key={tile.id}
-            delay={i * 0.06}
-            className={
-              i === 0
-                ? "relative col-span-2 aspect-[16/10] overflow-hidden border border-white/10 bg-gradient-to-br from-prime-charcoal-2 via-prime-charcoal to-prime-black sm:aspect-[16/7]"
-                : "relative aspect-[4/5] overflow-hidden border border-white/10 bg-gradient-to-br from-prime-charcoal-2 via-prime-charcoal to-prime-black"
-            }
-          >
-            <div className="bg-grain absolute inset-0 opacity-40" />
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-              <Icon size={i === 0 ? 40 : 28} strokeWidth={1.5} className="text-prime-silver/70" />
-              <span className="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-prime-white/80">
-                {tile.label}
-              </span>
-            </div>
-          </Reveal>
-        );
-      })}
+      {site.gallery.tiles.map((tile) => (
+        <div key={tile.id} className="group relative aspect-[4/5]">
+          <RevealImage
+            src={tile.src}
+            alt={tile.label}
+            sizes="(min-width: 1024px) 33vw, 50vw"
+            imgClassName="transition-transform duration-700 ease-out group-hover:scale-105"
+            className="absolute inset-0"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/0" />
+          <span className="pointer-events-none absolute bottom-0 left-0 p-4 font-heading text-xs font-semibold uppercase tracking-[0.2em] text-white sm:p-5 sm:text-sm">
+            {tile.label}
+          </span>
+        </div>
+      ))}
     </div>
   );
 }

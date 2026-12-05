@@ -54,18 +54,38 @@ component code for routine content changes. Notably:
 
 ## Imagery
 
-Prime Fitness doesn't yet have a photography library to draw from. Rather
-than use generic stock photos and imply they're real Prime Fitness photos,
-the Gallery section (`components/sections/GalleryGrid.tsx`) uses labeled,
-on-brand placeholder tiles (dark gradient + icon + category label), and a
-visible note on the page says imagery will be updated once real photography
-exists. Every other section uses the same abstract visual system (dark
-gradients, grain, the Prime "P" watermark, geometric accent lines) rather
-than photography, for the same reason.
+Prime Fitness doesn't have its own photography library yet, so the site uses
+properly licensed stock photography (Pexels License — free for commercial
+use, no attribution required) rather than fabricated/AI-generated people or
+a fake "facility" photo. Every photo was put through the same grading
+pipeline (`ImageOps.colorize` grayscale → duotone mapped to the brand's
+black/silver palette) so a set of unrelated source photos reads as one
+cohesive campaign rather than a stock-photo grab-bag. A visible note in the
+Gallery section says this is campaign photography representing the training
+philosophy, not the Kingston facility itself — update that note (and the
+images) once real Prime Fitness photography exists.
 
-To swap in real photography: replace a tile's rendering in `GalleryGrid.tsx`
-with an `next/image`, and/or add hero/section background photos directly —
-no content-file changes needed beyond pointing at the new image paths.
+Final images live in `public/images/`. Sources (all free-license Pexels
+photos, IDs for re-sourcing or swapping):
+
+| File | Pexels photo ID |
+|---|---|
+| `hero-boxer.webp` | 8744803 |
+| `why-prime.webp` | 20379171 |
+| `about.webp` | 6388382 |
+| `private-training.webp` | 18858472 |
+| `gallery-strength-training.webp` | 5327530 |
+| `gallery-personal-training.webp` | 7697768 |
+| `gallery-group-training.webp` | 3775566 |
+| `gallery-coaching.webp` | 4853671 |
+| `gallery-exercise-technique.webp` | 7671472 |
+| `gallery-athletic-performance.webp` | 4048182 |
+
+To swap any of these for real Prime Fitness photography: drop the new file
+into `public/images/` under the same name (or update the path in
+`content/site.ts`'s `gallery.tiles` / the relevant component), ideally run it
+through the same grading step for visual consistency with whatever hasn't
+been replaced yet.
 
 ## Brand assets
 

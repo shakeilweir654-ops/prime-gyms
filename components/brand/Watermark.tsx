@@ -27,7 +27,7 @@ export function Watermark({ className, opacity = 0.05, flip = false }: Watermark
         alt=""
         width={1200}
         height={1062}
-        className="h-full w-auto"
+        style={{ height: "100%", width: "auto" }}
         aria-hidden
       />
     </div>
