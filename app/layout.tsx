@@ -59,9 +59,9 @@ const jsonLd = {
     addressLocality: site.location.city,
     addressCountry: site.location.country,
   },
-  ...(site.social.instagram || site.social.facebook
-    ? { sameAs: [site.social.instagram, site.social.facebook].filter(Boolean) }
-    : {}),
+  telephone: site.contact.whatsappDisplay,
+  email: site.contact.email,
+  sameAs: [site.contact.instagramUrl],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

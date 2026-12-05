@@ -39,13 +39,13 @@ export default async function OpengraphImage() {
         <div
           style={{
             display: "flex",
-            fontSize: 72,
+            fontSize: 66,
             fontWeight: 700,
-            letterSpacing: 10,
+            letterSpacing: 8,
             color: "#f2f3f5",
           }}
         >
-          PRIME GYMS
+          PRIME FITNESS
         </div>
         <div
           style={{

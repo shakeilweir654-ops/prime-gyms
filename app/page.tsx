@@ -8,9 +8,13 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { NumberedFeature } from "@/components/sections/NumberedFeature";
-import { EquipmentCategoryCard } from "@/components/sections/EquipmentCategoryCard";
-import { ServiceCard } from "@/components/sections/ServiceCard";
-import { site } from "@/content/site";
+import { PricingCard } from "@/components/sections/PricingCard";
+import { ComparisonTable } from "@/components/sections/ComparisonTable";
+import { FaqAccordion } from "@/components/sections/FaqAccordion";
+import { GalleryGrid } from "@/components/sections/GalleryGrid";
+import { EnquiryForm } from "@/components/forms/EnquiryForm";
+import { Check, Mail, MapPin, MessageCircle } from "lucide-react";
+import { site, whatsappLink, mailtoLink } from "@/content/site";
 
 export const metadata: Metadata = {
   title: site.seo.defaultTitle,
@@ -18,37 +22,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const whyPrime = [
-  {
-    index: "01",
-    title: "Quality Equipment",
-    description:
-      "A carefully selected collection of commercial-grade strength and cardio equipment.",
-  },
-  {
-    index: "02",
-    title: "Train With Purpose",
-    description:
-      "A training environment designed to support individual fitness goals and consistent progress.",
-  },
-  {
-    index: "03",
-    title: "A Focused Environment",
-    description:
-      "A clean, organized gym where the equipment and space serve a clear purpose.",
-  },
-  {
-    index: "04",
-    title: "Personalized Attention",
-    description: "An opportunity to pursue training with a more individualized approach.",
-  },
-];
-
 export default function HomePage() {
   return (
     <>
-      {/* HERO */}
-      <section className="relative flex min-h-[92vh] items-center overflow-hidden border-b border-white/5">
+      {/* HOME / HERO */}
+      <section
+        id="home"
+        className="relative flex min-h-[92vh] items-center overflow-hidden border-b border-white/5"
+      >
         <SceneBackdrop tone="black" watermarkSide="right" />
         <Container className="relative z-10 py-28">
           <div className="max-w-3xl">
@@ -56,37 +37,30 @@ export default function HomePage() {
               <div className="mb-8 flex items-center gap-4">
                 <Emblem size={40} priority />
                 <span className="font-heading text-xs font-semibold uppercase tracking-[0.4em] text-prime-grey">
-                  {site.facility.phaseLabel} · {site.location.region}
+                  Premium Personal Training · {site.location.region}
                 </span>
               </div>
             </Reveal>
 
             <Reveal delay={0.08}>
               <h1 className="font-heading text-5xl font-bold uppercase leading-[1.05] tracking-wide text-metal-static sm:text-6xl lg:text-7xl">
-                Prime Gyms
+                {site.hero.headline}
               </h1>
             </Reveal>
 
-            <Reveal delay={0.16}>
-              <p className="mt-4 font-heading text-xl font-medium uppercase tracking-[0.15em] text-prime-silver sm:text-2xl">
-                {site.brand.tagline}
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.24}>
+            <Reveal delay={0.2}>
               <p className="mt-8 max-w-xl text-base leading-relaxed text-prime-grey sm:text-lg">
-                A better training environment. Quality equipment. A commitment to
-                becoming stronger, healthier and better.
+                {site.hero.supporting}
               </p>
             </Reveal>
 
-            <Reveal delay={0.32}>
+            <Reveal delay={0.3}>
               <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-                <Button href="/membership" size="lg">
-                  Enquire Now
+                <Button href={site.hero.primaryCta.href} size="lg">
+                  {site.hero.primaryCta.label}
                 </Button>
-                <Button href="/about" variant="secondary" size="lg">
-                  Explore Prime
+                <Button href={site.hero.secondaryCta.href} variant="secondary" size="lg">
+                  {site.hero.secondaryCta.label}
                 </Button>
               </div>
             </Reveal>
@@ -94,32 +68,58 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* INTRODUCTION */}
-      <section className="relative overflow-hidden py-24 sm:py-32">
+      {/* INTRODUCING PRIME FITNESS */}
+      <section className="relative overflow-hidden bg-prime-silver-light py-24 sm:py-32">
         <Container className="relative grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <Reveal>
-            <SectionHeading
-              eyebrow="The Prime Concept"
-              title="Smaller Space. Bigger Purpose."
-            />
+            <SectionHeading eyebrow={site.intro.eyebrow} title={site.intro.title} tone="dark" />
           </Reveal>
           <Reveal delay={0.1}>
-            <div className="space-y-6 text-base leading-relaxed text-prime-grey sm:text-lg">
-              <p>
-                Prime Gyms is being built around a simple idea: a great training
-                experience doesn&apos;t require an enormous facility. It requires the
-                right equipment, an intentional environment and a commitment to
-                progress.
-              </p>
-              <p>
-                Our first Kingston location is a compact,{" "}
-                <span className="text-prime-white">{site.facility.sizeRange}</span>{" "}
-                facility — {site.facility.phaseLabel.toLowerCase()} of a brand designed
-                to grow. Every inch is planned around commercial-grade equipment, a
-                dedicated free-weight area and a focused, professional training
-                environment.
-              </p>
+            <div className="space-y-5 text-base leading-relaxed text-prime-ink-muted sm:text-lg">
+              {site.intro.paragraphs.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
             </div>
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* MEMBERSHIP & PRICING */}
+      <section id="membership" className="relative overflow-hidden border-y border-white/5 bg-prime-charcoal py-24 sm:py-32">
+        <Watermark className="-left-[12%] top-1/2 h-[150%] -translate-y-1/2" opacity={0.04} />
+        <Container className="relative">
+          <Reveal>
+            <SectionHeading
+              align="center"
+              eyebrow="Choose Your Path"
+              title="Membership & Personal Training."
+              subtitle="Two training experiences. One commitment: your progress."
+              className="mx-auto"
+            />
+          </Reveal>
+
+          <div className="mt-16 grid gap-6 lg:grid-cols-2 lg:gap-8">
+            {site.plans.map((plan, i) => (
+              <PricingCard key={plan.id} plan={plan} delay={i * 0.1} />
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* COMPARE TRAINING OPTIONS */}
+      <section className="py-24 sm:py-32">
+        <Container>
+          <Reveal>
+            <SectionHeading
+              align="center"
+              eyebrow={site.comparison.eyebrow}
+              title={site.comparison.title}
+              subtitle={site.comparison.subtitle}
+              className="mx-auto"
+            />
+          </Reveal>
+          <Reveal delay={0.1} className="mt-14">
+            <ComparisonTable />
           </Reveal>
         </Container>
       </section>
@@ -128,118 +128,207 @@ export default function HomePage() {
         <PDivider />
       </Container>
 
-      {/* WHY PRIME */}
-      <section className="py-24 sm:py-32">
+      {/* THE PRIME TRAINING EXPERIENCE */}
+      <section className="bg-prime-silver-light py-24 sm:py-32">
         <Container>
           <Reveal>
-            <SectionHeading eyebrow="Why Prime" title="Built On Four Principles" align="left" />
+            <SectionHeading
+              eyebrow={site.experience.eyebrow}
+              title={site.experience.title}
+              tone="dark"
+            />
           </Reveal>
           <div className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-            {whyPrime.map((item, i) => (
-              <NumberedFeature key={item.index} {...item} delay={i * 0.08} />
+            {site.experience.features.map((feature, i) => (
+              <NumberedFeature key={feature.index} {...feature} tone="light" delay={i * 0.08} />
             ))}
           </div>
         </Container>
       </section>
 
-      {/* TRAINING */}
+      {/* WHY PRIME FITNESS */}
       <section className="relative overflow-hidden border-y border-white/5 bg-prime-charcoal py-24 sm:py-32">
-        <Watermark className="-left-[12%] top-1/2 h-[150%] -translate-y-1/2" opacity={0.04} />
-        <Container className="relative">
-          <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
-            <Reveal>
-              <SectionHeading
-                eyebrow="Training At Prime"
-                title="Your Training. Your Progress."
-                subtitle="Prime's initial training focus is personal training — individualized coaching built around your goals."
-              />
-            </Reveal>
-            <Reveal delay={0.1}>
-              <Button href="/training" variant="secondary" size="lg" className="shrink-0">
-                Explore Training
-              </Button>
-            </Reveal>
-          </div>
-
-          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {site.training.services.map((service, i) => (
-              <ServiceCard key={service.id} service={service} delay={i * 0.08} showCta={false} />
-            ))}
-          </div>
+        <Watermark className="-right-[12%] top-1/2 h-[150%] -translate-y-1/2" opacity={0.04} />
+        <Container className="relative grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+          <Reveal>
+            <SectionHeading eyebrow={site.whyPrime.eyebrow} title={site.whyPrime.title} />
+          </Reveal>
+          <Reveal delay={0.1}>
+            <ul className="grid gap-4 sm:grid-cols-2">
+              {site.whyPrime.reasons.map((reason) => (
+                <li key={reason} className="flex items-start gap-3 text-sm text-prime-white/90 sm:text-base">
+                  <Check size={18} className="mt-0.5 shrink-0 text-prime-silver" />
+                  {reason}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </Container>
       </section>
 
-      {/* FACILITY PREVIEW */}
+      {/* ABOUT */}
+      <section id="about" className="relative overflow-hidden bg-prime-silver-light py-24 sm:py-32">
+        <Container className="relative grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+          <Reveal>
+            <SectionHeading eyebrow={site.about.eyebrow} title={site.about.title} tone="dark" />
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div className="space-y-5 text-base leading-relaxed text-prime-ink-muted sm:text-lg">
+              {site.about.paragraphs.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* PRIVATE PERSONAL TRAINING FEATURE */}
+      <section id="training" className="relative overflow-hidden border-y border-white/5 py-24 sm:py-32">
+        <SceneBackdrop tone="navy" watermarkSide="left" />
+        <Container className="relative grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+          <Reveal>
+            <p className="font-heading text-xs font-semibold uppercase tracking-[0.4em] text-prime-grey">
+              {site.privateFeature.eyebrow}
+            </p>
+            <h2 className="mt-4 font-heading text-3xl font-semibold uppercase leading-[1.1] tracking-wide text-metal-static sm:text-4xl lg:text-5xl">
+              {site.privateFeature.title}
+            </h2>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-prime-grey sm:text-lg">
+              {site.privateFeature.description}
+            </p>
+            <Button
+              href={whatsappLink(site.whatsapp.privateMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              size="lg"
+              className="mt-9"
+            >
+              {site.privateFeature.ctaLabel}
+            </Button>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <div className="grid grid-cols-2 gap-4">
+              {site.privateFeature.stats.map((stat) => (
+                <div
+                  key={stat.sub}
+                  className="border border-prime-silver/20 bg-white/[0.03] p-6 text-center"
+                >
+                  <p className="font-heading text-3xl font-bold text-prime-white sm:text-4xl">
+                    {stat.label}
+                  </p>
+                  <p className="mt-2 font-heading text-xs font-semibold uppercase tracking-[0.15em] text-prime-grey">
+                    {stat.sub}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* GALLERY */}
       <section className="py-24 sm:py-32">
         <Container>
-          <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
-            <Reveal>
-              <SectionHeading
-                eyebrow="Inside Prime"
-                title="A Focused Training Environment."
-                subtitle={site.equipment.intro}
-              />
-            </Reveal>
-            <Reveal delay={0.1}>
-              <Button href="/facilities" variant="secondary" size="lg" className="shrink-0">
-                Explore The Facility
-              </Button>
-            </Reveal>
-          </div>
-
-          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {site.equipment.categories.map((category, i) => (
-              <EquipmentCategoryCard key={category.id} category={category} delay={i * 0.08} />
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* MEMBERSHIP / ENQUIRY */}
-      <section className="relative overflow-hidden border-y border-white/5 py-24 sm:py-32">
-        <SceneBackdrop tone="navy" watermarkSide="left" />
-        <Container className="relative text-center">
           <Reveal>
             <SectionHeading
               align="center"
-              eyebrow="Join Prime"
-              title="Find Your Place At Prime."
-              subtitle="Our membership and access model is still being finalized. Tell us what you're looking for, and the Prime team will follow up directly."
+              eyebrow={site.gallery.eyebrow}
+              title={site.gallery.title}
               className="mx-auto"
             />
           </Reveal>
-          <Reveal delay={0.1}>
-            <div className="mt-10">
-              <Button href="/membership" size="lg">
-                Enquire Now
-              </Button>
-            </div>
+          <Reveal delay={0.1} className="mt-14">
+            <GalleryGrid />
+          </Reveal>
+          <p className="mx-auto mt-8 max-w-xl text-center text-xs text-prime-grey/70">
+            {site.gallery.note}
+          </p>
+        </Container>
+      </section>
+
+      {/* PHILOSOPHY */}
+      <section className="relative overflow-hidden border-y border-black/10 bg-prime-silver-light py-24 sm:py-32">
+        <Container className="relative text-center">
+          <Reveal>
+            <p className="font-heading text-xs font-semibold uppercase tracking-[0.4em] text-prime-charcoal-2/70">
+              {site.philosophy.eyebrow}
+            </p>
+            <h2 className="mx-auto mt-4 max-w-2xl font-heading text-3xl font-semibold uppercase leading-[1.1] tracking-wide text-prime-black sm:text-4xl lg:text-5xl">
+              {site.philosophy.title}
+            </h2>
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-prime-ink-muted sm:text-lg">
+              {site.philosophy.paragraph}
+            </p>
           </Reveal>
         </Container>
       </section>
 
-      {/* FINAL CTA */}
-      <section className="relative overflow-hidden py-28 sm:py-36">
-        <Container className="relative text-center">
+      {/* FAQ */}
+      <section className="py-24 sm:py-32">
+        <Container className="max-w-3xl">
           <Reveal>
-            <h2 className="font-heading text-4xl font-bold uppercase leading-[1.05] tracking-wide text-metal-static sm:text-5xl lg:text-6xl">
-              Where Potential
-              <br />
-              Becomes Reality.
-            </h2>
+            <SectionHeading
+              align="center"
+              eyebrow={site.faq.eyebrow}
+              title={site.faq.title}
+              className="mx-auto"
+            />
           </Reveal>
-          <Reveal delay={0.1}>
-            <p className="mx-auto mt-6 max-w-md text-prime-grey">
-              Your next chapter starts with a decision.
-            </p>
+          <Reveal delay={0.1} className="mt-14">
+            <FaqAccordion />
           </Reveal>
-          <Reveal delay={0.2}>
-            <div className="mt-10 flex justify-center">
-              <Button href="/membership" size="lg">
-                Get Started
-              </Button>
-            </div>
+        </Container>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact" className="relative overflow-hidden border-t border-white/5 py-24 sm:py-32">
+        <SceneBackdrop tone="black" watermarkSide="right" />
+        <Container className="relative">
+          <Reveal>
+            <SectionHeading
+              align="center"
+              eyebrow={site.contactSection.eyebrow}
+              title={site.contactSection.title}
+              subtitle={site.contactSection.subtitle}
+              className="mx-auto"
+            />
           </Reveal>
+
+          <div className="mt-16 grid gap-16 lg:grid-cols-[1fr_1.3fr]">
+            <Reveal>
+              <p className="font-heading text-xs font-semibold uppercase tracking-[0.3em] text-prime-silver">
+                Prime Fitness
+              </p>
+              <ul className="mt-6 space-y-5">
+                <li className="flex items-start gap-3 text-sm text-prime-grey">
+                  <MapPin size={18} className="mt-0.5 shrink-0 text-prime-silver" />
+                  {site.location.region}
+                </li>
+                <li className="flex items-start gap-3 text-sm text-prime-grey">
+                  <MessageCircle size={18} className="mt-0.5 shrink-0 text-prime-silver" />
+                  <a
+                    href={whatsappLink(site.whatsapp.generalMessage)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-prime-white"
+                  >
+                    {site.contact.whatsappDisplay}
+                  </a>
+                </li>
+                <li className="flex items-start gap-3 text-sm text-prime-grey">
+                  <Mail size={18} className="mt-0.5 shrink-0 text-prime-silver" />
+                  <a href={mailtoLink()} className="hover:text-prime-white">
+                    {site.contact.email}
+                  </a>
+                </li>
+              </ul>
+            </Reveal>
+
+            <Reveal delay={0.1}>
+              <EnquiryForm />
+            </Reveal>
+          </div>
         </Container>
       </section>
     </>

@@ -25,7 +25,7 @@ export function Logo({
   variant = "nav",
   showTagline = false,
   className,
-  href = "/",
+  href = "#home",
 }: LogoProps) {
   const content = (
     <span className={cn("group inline-flex items-center gap-3", className)}>
@@ -33,11 +33,11 @@ export function Logo({
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            "font-heading font-semibold tracking-[0.28em] text-metal-static",
+            "font-heading font-semibold tracking-[0.2em] text-metal-static",
             wordmarkSizeMap[variant]
           )}
         >
-          PRIME<span className="ml-2 font-light">GYMS</span>
+          PRIME<span className="ml-2 font-light">FITNESS</span>
         </span>
         {showTagline && (
           <span className="mt-2 text-[0.65rem] font-medium uppercase tracking-[0.35em] text-prime-grey">
@@ -51,7 +51,7 @@ export function Logo({
   if (href === false) return content;
 
   return (
-    <Link href={href} aria-label="Prime Gyms — home" className="shrink-0">
+    <Link href={href} aria-label="Prime Fitness — home" className="shrink-0">
       {content}
     </Link>
   );

@@ -1,58 +1,70 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Check, Loader2 } from "lucide-react";
-import { Label, Input, Textarea, FieldRow, RadioPillGroup } from "./FormField";
+import { ArrowUpRight, Check } from "lucide-react";
+import { Label, Input, Textarea, Select, FieldRow } from "./FormField";
 import { Button } from "@/components/ui/Button";
-import { site } from "@/content/site";
+import { site, whatsappLink } from "@/content/site";
 
-type Status = "idle" | "submitting" | "success" | "error";
+type Status = "idle" | "success";
+
+function fieldLabel(key: string) {
+  return (
+    {
+      name: "your name",
+      whatsapp: "your WhatsApp number",
+      training: "a preferred training option",
+      message: "a message",
+    }[key] ?? key
+  );
+}
 
 export function EnquiryForm() {
   const [status, setStatus] = useState<Status>("idle");
-  const [error, setError] = useState("");
-  const [interest, setInterest] = useState<string>(
-    site.membership.interestOptions[0].value
-  );
-  const [arrangement, setArrangement] = useState<string>(
-    site.membership.trainingArrangementOptions[0].value
-  );
+  const [errors, setErrors] = useState<string[]>([]);
+  const [waUrl, setWaUrl] = useState("");
 
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus("submitting");
-    setError("");
 
-    const formEl = e.currentTarget;
-    const form = new FormData(formEl);
+    const form = new FormData(e.currentTarget);
+    const name = String(form.get("name") ?? "").trim();
+    const whatsapp = String(form.get("whatsapp") ?? "").trim();
+    const email = String(form.get("email") ?? "").trim();
+    const training = String(form.get("training") ?? "");
+    const message = String(form.get("message") ?? "").trim();
 
-    try {
-      const res = await fetch("/api/enquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          formType: "membership",
-          name: form.get("name"),
-          email: form.get("email"),
-          phone: form.get("phone"),
-          interest,
-          trainingArrangement: arrangement,
-          goals: form.get("goals"),
-          message: form.get("message"),
-        }),
-      });
+    const missing: string[] = [];
+    if (!name) missing.push("name");
+    if (!whatsapp) missing.push("whatsapp");
+    if (!training) missing.push("training");
+    if (!message) missing.push("message");
 
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || "Something went wrong.");
-      }
-
-      setStatus("success");
-      formEl.reset();
-    } catch (err) {
-      setStatus("error");
-      setError(err instanceof Error ? err.message : "Something went wrong.");
+    if (missing.length > 0) {
+      setErrors([
+        `Please add ${missing.map(fieldLabel).join(", ")}.`,
+      ]);
+      return;
     }
+
+    const trainingLabel =
+      site.enquiry.trainingOptions.find((opt) => opt.value === training)?.label ?? training;
+
+    const fullMessage = [
+      `Hello Prime Fitness, my name is ${name}.`,
+      `I'm interested in: ${trainingLabel}.`,
+      "",
+      `WhatsApp: ${whatsapp}`,
+      `Email: ${email || "-"}`,
+      "",
+      `Message: ${message}`,
+    ].join("\n");
+
+    const url = whatsappLink(fullMessage);
+    setWaUrl(url);
+    setErrors([]);
+    setStatus("success");
+    window.open(url, "_blank", "noopener,noreferrer");
   }
 
   if (status === "success") {
@@ -62,12 +74,15 @@ export function EnquiryForm() {
           <Check size={22} />
         </span>
         <h3 className="font-heading text-xl font-semibold uppercase tracking-wide text-prime-white">
-          Enquiry received
+          Opening WhatsApp
         </h3>
         <p className="max-w-sm text-sm text-prime-grey">
-          Thank you for your interest in Prime Gyms. A member of our team will follow
-          up with you directly.
+          We&apos;ve prepared your message for WhatsApp, where our team will respond
+          directly. If it didn&apos;t open automatically, use the button below.
         </p>
+        <Button href={waUrl} target="_blank" rel="noopener noreferrer" size="md">
+          Open WhatsApp <ArrowUpRight size={16} />
+        </Button>
       </div>
     );
   }
@@ -79,66 +94,53 @@ export function EnquiryForm() {
           <Label htmlFor="name" required>
             Full Name
           </Label>
-          <Input id="name" name="name" type="text" required autoComplete="name" />
+          <Input id="name" name="name" type="text" autoComplete="name" />
         </div>
         <div>
-          <Label htmlFor="email" required>
-            Email
+          <Label htmlFor="whatsapp" required>
+            WhatsApp Number
           </Label>
-          <Input id="email" name="email" type="email" required autoComplete="email" />
+          <Input id="whatsapp" name="whatsapp" type="tel" autoComplete="tel" />
         </div>
       </FieldRow>
 
       <FieldRow>
         <div>
-          <Label htmlFor="phone">Telephone Number</Label>
-          <Input id="phone" name="phone" type="tel" autoComplete="tel" />
+          <Label htmlFor="email">Email Address</Label>
+          <Input id="email" name="email" type="email" autoComplete="email" />
         </div>
         <div>
-          <Label htmlFor="goals">Fitness Goals</Label>
-          <Input id="goals" name="goals" type="text" placeholder="e.g. strength, fat loss, general fitness" />
+          <Label htmlFor="training-option" required>
+            Preferred Training Option
+          </Label>
+          <Select id="training-option" name="training" defaultValue="">
+            <option value="" disabled>
+              Choose an option
+            </option>
+            {site.enquiry.trainingOptions.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </Select>
         </div>
       </FieldRow>
 
       <div>
-        <Label htmlFor="interest">I&apos;m interested in</Label>
-        <RadioPillGroup
-          name="interest"
-          options={[...site.membership.interestOptions]}
-          value={interest}
-          onChange={setInterest}
-        />
-      </div>
-
-      <div>
-        <Label htmlFor="trainingArrangement">Preferred training arrangement</Label>
-        <RadioPillGroup
-          name="trainingArrangement"
-          options={[...site.membership.trainingArrangementOptions]}
-          value={arrangement}
-          onChange={setArrangement}
-        />
-      </div>
-
-      <div>
         <Label htmlFor="message" required>
-          Additional Message
+          Message
         </Label>
-        <Textarea id="message" name="message" rows={5} required />
+        <Textarea id="message" name="message" rows={5} />
       </div>
 
-      {status === "error" && (
-        <p className="text-sm text-red-400">{error}</p>
+      {errors.length > 0 && (
+        <p role="alert" className="text-sm text-red-400">
+          {errors[0]}
+        </p>
       )}
 
-      <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={status === "submitting"}>
-        {status === "submitting" ? (
-          <>
-            <Loader2 size={16} className="animate-spin" /> Sending
-          </>
-        ) : (
-          "Submit Enquiry"
-        )}
+      <Button type="submit" size="lg" className="w-full sm:w-auto">
+        Send Via WhatsApp
       </Button>
     </form>
   );

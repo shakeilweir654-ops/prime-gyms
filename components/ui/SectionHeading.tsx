@@ -26,7 +26,12 @@ export function SectionHeading({
       )}
     >
       {eyebrow && (
-        <p className="mb-3 font-heading text-xs font-semibold uppercase tracking-[0.4em] text-prime-grey">
+        <p
+          className={cn(
+            "mb-3 font-heading text-xs font-semibold uppercase tracking-[0.4em]",
+            tone === "light" ? "text-prime-grey" : "text-prime-charcoal-2/70"
+          )}
+        >
           {eyebrow}
         </p>
       )}
@@ -39,7 +44,12 @@ export function SectionHeading({
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-5 text-base leading-relaxed text-prime-grey sm:text-lg">
+        <p
+          className={cn(
+            "mt-5 text-base leading-relaxed sm:text-lg",
+            tone === "light" ? "text-prime-grey" : "text-prime-ink-muted"
+          )}
+        >
           {subtitle}
         </p>
       )}

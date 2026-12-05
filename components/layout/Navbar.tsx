@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
@@ -14,13 +13,7 @@ import { cn } from "@/lib/utils";
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
-  const [lastPathname, setLastPathname] = useState(pathname);
-
-  if (pathname !== lastPathname) {
-    setLastPathname(pathname);
-    setOpen(false);
-  }
+  const [activeId, setActiveId] = useState("home");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -36,6 +29,26 @@ export function Navbar() {
     };
   }, [open]);
 
+  useEffect(() => {
+    const ids = site.nav.links.map((link) => link.href.replace("#", ""));
+    const sections = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (visible.length > 0) {
+          setActiveId(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <header
       className={cn(
@@ -50,8 +63,7 @@ export function Navbar() {
 
         <nav className="hidden items-center gap-10 lg:flex">
           {site.nav.links.map((link) => {
-            const active =
-              link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
+            const active = activeId === link.href.replace("#", "");
             return (
               <Link
                 key={link.href}
@@ -104,6 +116,7 @@ export function Navbar() {
                 >
                   <Link
                     href={link.href}
+                    onClick={() => setOpen(false)}
                     className="block border-b border-white/5 py-4 font-heading text-sm font-semibold uppercase tracking-[0.25em] text-prime-white/90"
                   >
                     {link.label}
@@ -111,7 +124,13 @@ export function Navbar() {
                 </motion.div>
               ))}
               <div className="pt-6">
-                <Button href={site.nav.cta.href} variant="primary" size="lg" className="w-full">
+                <Button
+                  href={site.nav.cta.href}
+                  variant="primary"
+                  size="lg"
+                  className="w-full"
+                  onClick={() => setOpen(false)}
+                >
                   {site.nav.cta.label}
                 </Button>
               </div>

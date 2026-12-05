@@ -9,6 +9,7 @@
   --color-silver-light: #f2f3f5;
   --color-white: #f5f6f7;
   --color-grey: #8a8f98;
+  --color-ink-muted: #4d525a;
 }
 
 @theme inline {
@@ -20,6 +21,7 @@
   --color-prime-silver-light: var(--color-silver-light);
   --color-prime-white: var(--color-white);
   --color-prime-grey: var(--color-grey);
+  --color-prime-ink-muted: var(--color-ink-muted);
 
   --font-heading: var(--font-rajdhani);
   --font-body: var(--font-inter);
