@@ -1,6 +1,8 @@
 import { Check } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
+import { Tilt3D } from "@/components/ui/Tilt3D";
+import { AnimatedStat } from "@/components/ui/AnimatedStat";
 import { site, whatsappLink, type Plan } from "@/content/site";
 import { cn } from "@/lib/utils";
 
@@ -11,17 +13,18 @@ const whatsappMessage: Record<Plan["id"], string> = {
 
 export function PricingCard({ plan, delay = 0 }: { plan: Plan; delay?: number }) {
   return (
+    <Tilt3D max={4} className="h-full">
     <Reveal
       delay={delay}
       className={cn(
-        "relative flex flex-col p-8 sm:p-10",
+        "relative flex h-full flex-col p-8 sm:p-10",
         plan.featured
-          ? "border border-prime-silver/50 bg-gradient-to-b from-prime-charcoal-2 to-prime-black shadow-[0_0_60px_-20px_rgba(201,204,209,0.25)]"
+          ? "border border-prime-accent-light/50 bg-gradient-to-b from-prime-navy to-prime-black shadow-accent-glow"
           : "border border-white/10 bg-white/[0.02]"
       )}
     >
       {plan.featured && (
-        <span className="absolute -top-3 left-8 bg-prime-silver-light px-3 py-1 font-heading text-[10px] font-semibold uppercase tracking-[0.2em] text-prime-black">
+        <span className="absolute -top-3 left-8 bg-prime-accent-light px-3 py-1 font-heading text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
           Dedicated Coaching
         </span>
       )}
@@ -31,9 +34,10 @@ export function PricingCard({ plan, delay = 0 }: { plan: Plan; delay?: number })
       </p>
 
       <div className="mt-5 flex items-baseline gap-2">
-        <span className="font-heading text-4xl font-bold text-prime-white sm:text-5xl">
-          {plan.price}
-        </span>
+        <AnimatedStat
+          value={plan.price}
+          className="font-heading text-4xl font-bold text-prime-white sm:text-5xl"
+        />
         <span className="text-sm text-prime-grey">{plan.period}</span>
       </div>
 
@@ -74,5 +78,6 @@ export function PricingCard({ plan, delay = 0 }: { plan: Plan; delay?: number })
         {plan.ctaLabel}
       </Button>
     </Reveal>
+    </Tilt3D>
   );
 }

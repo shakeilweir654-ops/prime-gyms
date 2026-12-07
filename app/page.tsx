@@ -14,6 +14,7 @@ import { EditorialSplit } from "@/components/sections/EditorialSplit";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { GalleryGrid } from "@/components/sections/GalleryGrid";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
+import { AnimatedStat } from "@/components/ui/AnimatedStat";
 import { Check, Mail, MapPin, MessageCircle } from "lucide-react";
 import { site, whatsappLink, mailtoLink } from "@/content/site";
 
@@ -29,20 +30,23 @@ export default function HomePage() {
       <Hero />
 
       {/* INTRODUCING PRIME FITNESS — big-type editorial statement, no photo */}
-      <section className="relative overflow-hidden bg-prime-silver-light py-24 sm:py-32">
+      <section className="relative overflow-hidden bg-navy-radial py-24 sm:py-32">
+        <Watermark className="-right-[14%] top-1/2 h-[170%] -translate-y-1/2" opacity={0.05} />
+        <div className="absolute left-[10%] top-0 h-full w-px -rotate-[14deg] bg-gradient-to-b from-transparent via-prime-accent-light/25 to-transparent" />
         <Container className="relative">
           <Reveal>
-            <p className="font-heading text-xs font-semibold uppercase tracking-[0.4em] text-prime-charcoal-2/70">
+            <p className="flex items-center gap-3 font-heading text-xs font-semibold uppercase tracking-[0.4em] text-prime-silver/80">
+              <span className="h-px w-8 bg-prime-accent-light" />
               {site.intro.eyebrow}
             </p>
           </Reveal>
           <Reveal delay={0.08}>
-            <h2 className="text-display-md mt-4 max-w-4xl font-heading font-bold uppercase text-prime-black">
+            <h2 className="text-display-md mt-4 max-w-4xl font-heading font-bold uppercase text-metal-static">
               {site.intro.title}
             </h2>
           </Reveal>
           <Reveal delay={0.16}>
-            <div className="mt-10 grid gap-6 text-base leading-relaxed text-prime-ink-muted sm:text-lg lg:grid-cols-2 lg:gap-12">
+            <div className="mt-10 grid gap-6 text-base leading-relaxed text-prime-grey sm:text-lg lg:grid-cols-2 lg:gap-12">
               {site.intro.paragraphs.map((p) => (
                 <p key={p}>{p}</p>
               ))}
@@ -96,18 +100,18 @@ export default function HomePage() {
       </Container>
 
       {/* THE PRIME TRAINING EXPERIENCE */}
-      <section className="bg-prime-silver-light py-24 sm:py-32">
-        <Container>
+      <section className="relative overflow-hidden border-y border-white/5 bg-prime-charcoal py-24 sm:py-32">
+        <Watermark className="-right-[10%] top-1/2 h-[150%] -translate-y-1/2" opacity={0.04} />
+        <Container className="relative">
           <Reveal>
             <SectionHeading
               eyebrow={site.experience.eyebrow}
               title={site.experience.title}
-              tone="dark"
             />
           </Reveal>
           <div className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
             {site.experience.features.map((feature, i) => (
-              <NumberedFeature key={feature.index} {...feature} tone="light" delay={i * 0.08} />
+              <NumberedFeature key={feature.index} {...feature} tone="dark" delay={i * 0.08} />
             ))}
           </div>
         </Container>
@@ -147,18 +151,18 @@ export default function HomePage() {
         id="about"
         image={{ src: "/images/about.webp", alt: "Disciplined training at Prime Fitness" }}
         imageSide="right"
-        tone="light"
+        tone="navy"
       >
         <Reveal>
-          <p className="font-heading text-xs font-semibold uppercase tracking-[0.4em] text-prime-charcoal-2/70">
+          <p className="font-heading text-xs font-semibold uppercase tracking-[0.4em] text-prime-silver/80">
             {site.about.eyebrow}
           </p>
-          <h2 className="mt-4 font-heading text-3xl font-semibold uppercase leading-[1.1] tracking-wide text-prime-black sm:text-4xl">
+          <h2 className="mt-4 font-heading text-3xl font-semibold uppercase leading-[1.1] tracking-wide text-prime-white sm:text-4xl">
             {site.about.title}
           </h2>
         </Reveal>
         <Reveal delay={0.1}>
-          <div className="mt-6 space-y-5 text-base leading-relaxed text-prime-ink-muted sm:text-lg">
+          <div className="mt-6 space-y-5 text-base leading-relaxed text-prime-grey sm:text-lg">
             {site.about.paragraphs.map((p) => (
               <p key={p}>{p}</p>
             ))}
@@ -195,9 +199,10 @@ export default function HomePage() {
                 key={stat.sub}
                 className="border border-prime-silver/20 bg-white/[0.03] p-6 text-center"
               >
-                <p className="font-heading text-3xl font-bold text-prime-white sm:text-4xl">
-                  {stat.label}
-                </p>
+                <AnimatedStat
+                  value={stat.label}
+                  className="font-heading text-3xl font-bold text-prime-white sm:text-4xl"
+                />
                 <p className="mt-2 font-heading text-xs font-semibold uppercase tracking-[0.15em] text-prime-grey">
                   {stat.sub}
                 </p>
@@ -240,16 +245,20 @@ export default function HomePage() {
       </section>
 
       {/* PHILOSOPHY */}
-      <section className="relative overflow-hidden border-y border-black/10 bg-prime-silver-light py-24 sm:py-32">
+      <section className="relative overflow-hidden border-y border-white/5 bg-navy-radial py-24 sm:py-32">
+        <div
+          aria-hidden
+          className="absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-prime-accent-light/40 to-transparent"
+        />
         <Container className="relative text-center">
           <Reveal>
-            <p className="font-heading text-xs font-semibold uppercase tracking-[0.4em] text-prime-charcoal-2/70">
+            <p className="font-heading text-xs font-semibold uppercase tracking-[0.4em] text-prime-silver/80">
               {site.philosophy.eyebrow}
             </p>
-            <h2 className="mx-auto mt-4 max-w-2xl font-heading text-3xl font-semibold uppercase leading-[1.1] tracking-wide text-prime-black sm:text-4xl lg:text-5xl">
+            <h2 className="mx-auto mt-4 max-w-2xl font-heading text-3xl font-semibold uppercase leading-[1.1] tracking-wide text-metal-static sm:text-4xl lg:text-5xl">
               {site.philosophy.title}
             </h2>
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-prime-ink-muted sm:text-lg">
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-prime-grey sm:text-lg">
               {site.philosophy.paragraph}
             </p>
           </Reveal>
@@ -275,7 +284,7 @@ export default function HomePage() {
 
       {/* CONTACT */}
       <section id="contact" className="relative overflow-hidden border-t border-white/5 py-24 sm:py-32">
-        <SceneBackdrop tone="black" watermarkSide="right" />
+        <SceneBackdrop tone="navy" watermarkSide="right" />
         <Container className="relative">
           <Reveal>
             <SectionHeading

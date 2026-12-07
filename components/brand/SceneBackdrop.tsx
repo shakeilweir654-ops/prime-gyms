@@ -11,7 +11,7 @@ type SceneBackdropProps = {
 const toneMap = {
   black: "bg-prime-black",
   charcoal: "bg-prime-charcoal",
-  navy: "bg-gradient-to-b from-prime-black via-prime-navy/40 to-prime-black",
+  navy: "bg-navy-radial",
 };
 
 /**
@@ -33,11 +33,11 @@ export function SceneBackdrop({
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201,204,209,0.08), transparent 70%)",
+            "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(61,111,180,0.12), transparent 70%)",
         }}
       />
       <div className="absolute right-[8%] top-0 h-full w-px -rotate-[14deg] bg-gradient-to-b from-transparent via-prime-silver/20 to-transparent" />
-      <div className="absolute right-[12%] top-0 h-full w-px -rotate-[14deg] bg-gradient-to-b from-transparent via-prime-navy to-transparent" />
+      <div className="absolute right-[12%] top-0 h-full w-px -rotate-[14deg] bg-gradient-to-b from-transparent via-prime-accent-light/50 to-transparent" />
       {withWatermark && (
         <Watermark
           className={cn(

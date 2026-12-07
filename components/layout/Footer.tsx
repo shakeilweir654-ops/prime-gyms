@@ -9,8 +9,8 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/5 bg-prime-charcoal">
-      <Watermark className="-right-16 top-1/2 h-[140%] -translate-y-1/2 sm:-right-10" opacity={0.045} />
+    <footer className="relative overflow-hidden border-t border-white/5 bg-navy-radial">
+      <Watermark className="-right-16 top-1/2 h-[140%] -translate-y-1/2 sm:-right-10" opacity={0.05} />
 
       <Container className="relative py-16 sm:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr]">

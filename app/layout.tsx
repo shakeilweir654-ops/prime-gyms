@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
-import { Rajdhani, Inter } from "next/font/google";
+import { Rajdhani, Montserrat } from "next/font/google";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { LoadingIntro } from "@/components/layout/LoadingIntro";
 import { MotionProvider } from "@/components/providers/MotionProvider";
+import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { site } from "@/content/site";
 
 const rajdhani = Rajdhani({
@@ -15,9 +18,9 @@ const rajdhani = Rajdhani({
   display: "swap",
 });
 
-const inter = Inter({
+const montserrat = Montserrat({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-montserrat",
   display: "swap",
 });
 
@@ -66,18 +69,21 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${rajdhani.variable} ${inter.variable}`}>
+    <html lang="en" className={`${rajdhani.variable} ${montserrat.variable}`}>
       <body className="flex min-h-screen flex-col bg-prime-black font-body antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <MotionProvider>
-          <LoadingIntro />
-          <Navbar />
-          <main className="flex-1 pt-20">{children}</main>
-          <Footer />
-          <WhatsAppButton />
+          <SmoothScrollProvider>
+            <ScrollProgress />
+            <LoadingIntro />
+            <Navbar />
+            <main className="flex-1 pt-20">{children}</main>
+            <Footer />
+            <WhatsAppButton />
+          </SmoothScrollProvider>
         </MotionProvider>
       </body>
     </html>

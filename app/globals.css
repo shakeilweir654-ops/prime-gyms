@@ -1,22 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --color-black: #0a0a0b;
-  --color-charcoal: #141518;
-  --color-charcoal-2: #1c1e22;
-  --color-navy: #0f1b2d;
-  --color-silver: #c9ccd1;
+  --color-black: #05080c;
+  --color-charcoal: #0f1216;
+  --color-charcoal-2: #181c21;
+  --color-concrete: #2b2f33;
+  --color-navy: #0c1d34;
+  --color-navy-deep: #060f1c;
+  --color-accent-blue: #1a3e6e;
+  --color-accent-blue-light: #3d6fb4;
+  --color-silver: #c0c0c0;
   --color-silver-light: #f2f3f5;
   --color-white: #f5f6f7;
   --color-grey: #8a8f98;
-  --color-ink-muted: #4d525a;
+  --color-ink-muted: #9aa0a8;
 }
 
 @theme inline {
   --color-prime-black: var(--color-black);
   --color-prime-charcoal: var(--color-charcoal);
   --color-prime-charcoal-2: var(--color-charcoal-2);
+  --color-prime-concrete: var(--color-concrete);
   --color-prime-navy: var(--color-navy);
+  --color-prime-navy-deep: var(--color-navy-deep);
+  --color-prime-accent: var(--color-accent-blue);
+  --color-prime-accent-light: var(--color-accent-blue-light);
   --color-prime-silver: var(--color-silver);
   --color-prime-silver-light: var(--color-silver-light);
   --color-prime-white: var(--color-white);
@@ -24,7 +32,7 @@
   --color-prime-ink-muted: var(--color-ink-muted);
 
   --font-heading: var(--font-rajdhani);
-  --font-body: var(--font-inter);
+  --font-body: var(--font-montserrat);
 
   --animate-shimmer: shimmer 2.8s linear infinite;
   --animate-fade-in: fade-in 0.6s ease forwards;
@@ -59,14 +67,13 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background: var(--color-black);
+  scroll-padding-top: 80px;
 }
 
 body {
   background: var(--color-black);
   color: var(--color-white);
-  font-family: var(--font-inter), system-ui, sans-serif;
 }
 
 ::selection {
@@ -75,9 +82,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {
@@ -88,16 +92,17 @@ body {
   }
 }
 
-/* Metallic silver text treatment used across headings and wordmarks */
+/* Metallic silver text treatment used across headings and wordmarks —
+   carries a faint cool-blue reflection to match the brand's navy lighting */
 .text-metal {
   background: linear-gradient(
     115deg,
-    #8a8f98 0%,
+    #7d8a9c 0%,
     #f2f3f5 28%,
     #ffffff 42%,
-    #c9ccd1 58%,
-    #8a8f98 78%,
-    #c9ccd1 100%
+    #c0c0c0 58%,
+    #4a6b8a 78%,
+    #c0c0c0 100%
   );
   background-size: 220% 100%;
   -webkit-background-clip: text;
@@ -109,12 +114,24 @@ body {
   background: linear-gradient(
     180deg,
     #f2f3f5 0%,
-    #c9ccd1 55%,
-    #9a9fa8 100%
+    #c0c0c0 50%,
+    #7d93b4 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* Deep navy atmosphere used behind hero/feature sections instead of flat black */
+.bg-navy-radial {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(26, 62, 110, 0.35), transparent 65%),
+    linear-gradient(180deg, var(--color-navy) 0%, var(--color-navy-deep) 55%, var(--color-black) 100%);
+}
+
+/* Accent-blue glow used on featured CTAs, cards and active states */
+.shadow-accent-glow {
+  box-shadow: 0 0 0 1px rgba(61, 111, 180, 0.35), 0 0 40px -10px rgba(26, 62, 110, 0.65);
 }
 
 .shimmer-sweep {
@@ -152,7 +169,7 @@ body {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(201, 204, 209, 0.5) 50%,
+    rgba(192, 192, 192, 0.5) 50%,
     transparent 100%
   );
 }
@@ -175,4 +192,35 @@ body {
   height: 40%;
   background: linear-gradient(180deg, transparent, var(--color-black));
   pointer-events: none;
+}
+
+/* Pointer-driven 3D tilt — see components/ui/Tilt3D.tsx */
+.tilt-3d {
+  perspective: 1200px;
+}
+.tilt-3d-inner {
+  transform: rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Magnetic pull on buttons/CTAs — transform set imperatively in Button.tsx */
+.btn-magnetic {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* Subtle idle 3D wobble for the emblem mark */
+@keyframes float-3d {
+  0%,
+  100% {
+    transform: translateY(0) rotateY(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotateY(10deg);
+  }
+}
+.animate-float-3d {
+  animation: float-3d 5s ease-in-out infinite;
 }

@@ -42,12 +42,12 @@ export function LoadingIntro() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5, ease: "easeInOut" }}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-prime-black"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-prime-black [perspective:800px]"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, scale: 0.85, rotateY: -90 }}
+            animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
             className="shimmer-sweep"
           >
             <Emblem size={72} priority />

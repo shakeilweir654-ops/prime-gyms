@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 type EditorialSplitProps = {
   image: { src: string; alt: string };
   imageSide?: "left" | "right";
-  tone?: "dark" | "light";
+  tone?: "dark" | "navy";
   id?: string;
   className?: string;
   children: ReactNode;
@@ -13,7 +13,7 @@ type EditorialSplitProps = {
 
 const toneBg = {
   dark: "bg-prime-charcoal",
-  light: "bg-prime-silver-light",
+  navy: "bg-navy-radial",
 };
 
 /**

@@ -16,7 +16,7 @@ export function PDivider({ className, withMark = true }: PDividerProps) {
       {withMark && (
         <span
           aria-hidden
-          className="absolute flex h-3 w-3 rotate-45 items-center justify-center border border-prime-silver/60 bg-prime-black"
+          className="absolute flex h-3 w-3 rotate-45 items-center justify-center border border-prime-accent-light/70 bg-prime-black"
         />
       )}
     </div>
