@@ -90,16 +90,14 @@ export function Hero() {
             </Reveal>
 
             <Reveal delay={0.34}>
-              <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+              {/* Bottom padding on mobile keeps these clear of the fixed
+                  WhatsApp button, which otherwise sits right on top of the
+                  secondary CTA at common phone viewport heights. */}
+              <div className="mt-10 flex flex-col gap-4 pb-24 sm:flex-row sm:pb-0">
                 <Button href={site.hero.primaryCta.href} size="lg">
                   {site.hero.primaryCta.label}
                 </Button>
-                <Button
-                  href={site.hero.secondaryCta.href}
-                  variant="secondary"
-                  size="lg"
-                  className="border-white/40 text-white hover:bg-white/10"
-                >
+                <Button href={site.hero.secondaryCta.href} variant="secondary" size="lg">
                   {site.hero.secondaryCta.label}
                 </Button>
               </div>
@@ -110,9 +108,17 @@ export function Hero() {
 
       <div
         aria-hidden
-        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 sm:flex"
+        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 sm:flex"
       >
-        <span className="h-10 w-px bg-gradient-to-b from-transparent to-white/50" />
+        <span className="font-heading text-[10px] font-semibold uppercase tracking-[0.4em] text-prime-silver/60">
+          Scroll
+        </span>
+        <motion.span
+          className="h-10 w-px bg-gradient-to-b from-prime-accent-light/70 to-transparent"
+          animate={{ opacity: [0.3, 1, 0.3], scaleY: [0.6, 1, 0.6] }}
+          transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+          style={{ transformOrigin: "top" }}
+        />
       </div>
     </section>
   );

@@ -238,9 +238,6 @@ export default function HomePage() {
           <Reveal delay={0.1} className="mt-14">
             <GalleryGrid />
           </Reveal>
-          <p className="mx-auto mt-8 max-w-xl text-center text-xs text-prime-grey/70">
-            {site.gallery.note}
-          </p>
         </Container>
       </section>
 

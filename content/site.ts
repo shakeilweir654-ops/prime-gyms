@@ -210,12 +210,9 @@ export const site = {
     eyebrow: "Why Prime Fitness",
     title: "Why Choose Prime?",
     reasons: [
-      "Structured training instead of guesswork",
-      "Trainer-led sessions",
+      "Trainer-led sessions, every time",
       "Flexible five-day group training access",
       "Dedicated one-on-one coaching options",
-      "Guidance focused on proper exercise technique",
-      "Accountability throughout the training journey",
       "A professional and supportive training environment",
     ],
   },
@@ -248,8 +245,6 @@ export const site = {
   gallery: {
     eyebrow: "Inside Prime",
     title: "The Prime Standard.",
-    note:
-      "Campaign photography representing the Prime Fitness training philosophy — not the Kingston facility itself. This gallery will be updated with genuine Prime Fitness photography as it becomes available.",
     tiles: [
       {
         id: "strength",
